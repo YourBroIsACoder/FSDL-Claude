@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,400&family=VT323&family=Public+Sans:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Special+Elite&family=Caveat:wght@400;700&family=Crimson+Pro:wght@400;600;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+:root {
+  --retro-maroon: #720e0e;
+  --retro-gold: #c5a028;
+  --retro-blue: #0a1931;
+  --retro-cream: #f4f1e6;
+  --vintage-cream: #f4ece1;
+  --paper-dark: #e8dfd0;
+  --ink-black: #1a1a1a;
+  --stamp-red: #a82a2a;
+  --stamp-blue: #2a4a8a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  /* Scrollbar utilities */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* CRT / VHS Effects */
+  .vhs-overlay {
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none;
+  }
+  .vhs-bleed {
+    box-shadow: inset 0 0 40px rgba(114, 14, 14, 0.4),
+                inset 20px 0 20px rgba(0, 40, 80, 0.2),
+                inset -20px 0 20px rgba(197, 160, 40, 0.2);
+  }
+  .crt-overlay {
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+  }
+  .scanlines {
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+    background-size: 100% 4px;
+  }
+  .scanline {
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+    background-size: 100% 4px;
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0.3;
+  }
+  .crt-text {
+    text-shadow: 2px 0 rgba(255,0,0,0.4), -2px 0 rgba(0,0,255,0.4);
+  }
+  .flicker {
+    animation: flicker 0.15s infinite;
+    opacity: 0.1;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* Patterns */
+  .dd-geometric-bg {
+    background-color: var(--retro-cream);
+    background-image: radial-gradient(var(--retro-gold) 0.5px, transparent 0.5px);
+    background-size: 24px 24px;
+  }
+  .dd-ident-pattern {
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(197, 160, 40, 0.05) 20px, rgba(197, 160, 40, 0.05) 40px);
+  }
+  .bg-80s-pattern {
+    background-color: #fdf6e3;
+    background-image:
+      linear-gradient(30deg, #e9c46a 12%, transparent 12.5%, transparent 87%, #e9c46a 87.5%, #e9c46a),
+      linear-gradient(150deg, #e9c46a 12%, transparent 12.5%, transparent 87%, #e9c46a 87.5%, #e9c46a),
+      linear-gradient(30deg, #e9c46a 12%, transparent 12.5%, transparent 87%, #e9c46a 87.5%, #e9c46a),
+      linear-gradient(150deg, #e9c46a 12%, transparent 12.5%, transparent 87%, #e9c46a 87.5%, #e9c46a),
+      linear-gradient(60deg, #e76f5177 25%, transparent 25.5%, transparent 75%, #e76f5177 75%, #e76f5177),
+      linear-gradient(60deg, #e76f5177 25%, transparent 25.5%, transparent 75%, #e76f5177 75%, #e76f5177);
+    background-size: 40px 70px;
+    opacity: 0.08;
+  }
+  .retro-grain {
+    position: relative;
+  }
+
+  /* Wood grain for Live TV */
+  .wood-grain {
+    background-color: #3e2723;
+    background-image: linear-gradient(45deg, #3e2723 25%, #4e342e 25%, #4e342e 50%, #3e2723 50%, #3e2723 75%, #4e342e 75%, #4e342e 100%);
+    background-size: 20px 20px;
+  }
+  .plastic-casing {
+    background: #2c2c2c;
+    box-shadow: inset 2px 2px 5px rgba(255,255,255,0.1), inset -2px -2px 5px rgba(0,0,0,0.5);
+  }
+  .crt-screen {
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+  }
+  .tactile-btn {
+    box-shadow: 2px 2px 0px #1a1a1a, inset 1px 1px 0px rgba(255,255,255,0.1);
+    transition: all 0.1s;
+  }
+  .tactile-btn:active {
+    box-shadow: 0px 0px 0px #1a1a1a, inset 2px 2px 5px rgba(0,0,0,0.5);
+    transform: translate(2px, 2px);
+  }
+
+  /* Retro buttons */
+  .retro-button-raised {
+    background-color: var(--retro-maroon);
+    border-top: 3px solid rgba(255,255,255,0.4);
+    border-left: 3px solid rgba(255,255,255,0.4);
+    border-bottom: 3px solid rgba(0,0,0,0.5);
+    border-right: 3px solid rgba(0,0,0,0.5);
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+  }
+  .retro-button-secondary {
+    background-color: var(--retro-blue);
+    border-top: 3px solid rgba(255,255,255,0.2);
+    border-left: 3px solid rgba(255,255,255,0.2);
+    border-bottom: 3px solid rgba(0,0,0,0.4);
+    border-right: 3px solid rgba(0,0,0,0.4);
+  }
+  .btn-retro {
+    border-top: 2px solid rgba(255, 255, 255, 0.4);
+    border-left: 2px solid rgba(255, 255, 255, 0.4);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.4);
+    border-right: 2px solid rgba(0, 0, 0, 0.4);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  .btn-retro:active {
+    border-top: 2px solid rgba(0, 0, 0, 0.4);
+    border-left: 2px solid rgba(0, 0, 0, 0.4);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+    border-right: 2px solid rgba(255, 255, 255, 0.4);
+    transform: translate(1px, 1px);
+    box-shadow: none;
+  }
+  .text-shadow-retro {
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+  }
+  .nav-gloss {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.1) 51%, rgba(0, 0, 0, 0.2) 100%);
+  }
+
+  /* Scrapbook / About page */
+  .scrapbook-tape {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    backdrop-filter: blur(1px);
+  }
+  .grainy-photo {
+    filter: grayscale(100%) sepia(20%) contrast(1.2) brightness(0.9);
+  }
+  .official-stamp {
+    border: 3px double var(--stamp-red);
+    color: var(--stamp-red);
+    transform: rotate(-12deg);
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    display: inline-block;
+    opacity: 0.8;
+    mix-blend-mode: multiply;
+  }
+  .official-seal {
+    border: 2px solid var(--stamp-blue);
+    color: var(--stamp-blue);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1;
+    transform: rotate(5deg);
+    opacity: 0.7;
+    font-weight: bold;
+  }
+
+  /* VHS hover effect */
+  .vhs-hover:hover .vhs-image {
+    filter: contrast(1.2) brightness(1.1) sepia(0.3);
+  }
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.027906; }
+  5% { opacity: 0.048532; }
+  10% { opacity: 0.016301; }
+  50% { opacity: 0.038221; }
+  100% { opacity: 0.043513; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(-100%); }
+}
